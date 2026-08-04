@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Niharika! 🐾❤️ | Aug 10</title>
+  <meta name="description" content="A special, playful, and romantic cat-themed birthday website for Niharika full of interactive surprises, custom cat memes, mini games, soundboard, and heartfelt wishes.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Great+Vibes&family=Outfit:wght@400;600;800&family=Impact&display=swap" rel="stylesheet">
+  
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background Particle Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Audio & Special Date Control Bar -->
+  <div class="audio-control-bar">
+    <div class="birthday-badge-top">🎂 Niharika's Birthday • Aug 10 💖</div>
+    <button id="bgmMuteBtn" class="bgm-toggle-btn" aria-label="Toggle Background Music">
+      🎵 <span id="bgmText">BGM: ON 🔊</span>
+    </button>
+    <button id="songVaultBtn" class="song-vault-btn" aria-label="Niharika's Secret Birthday Song">
+      <span class="song-icon">🎵</span> <span class="song-btn-text">Secret Song 🔐</span>
+    </button>
+  </div>
+
+  <main class="app-container">
+
+    <!-- STAGE 1: THE TEASING QUESTION (Dodging NO Button) -->
+    <section id="questionContainer" class="card glass-card active-stage">
+      <div class="card-badge">Important Birthday Question for Niharika 🐾</div>
+      
+      <div class="cat-meme-frame">
+        <div class="cat-avatar" id="questionCatAvatar">
+          <img src="https://i.ibb.co/pvsgx6GH/cutiee.jpg" alt="Cute Cat Holding Flowers" class="cat-avatar-img" onerror="this.src='https://i.pinimg.com/736x/54/d5/12/54d51216fa6c52d214cafc584d5f5abe.jpg'">
+        </div>
+        <div class="speech-bubble" id="speechBubble">Hey Niharika... I have a VERY serious question for you! 😼</div>
+      </div>
+
+      <h1 class="main-title">Who's my good girl? ✨</h1>
+
+      <div class="teaser-counter" id="teaserCounter">Attempts to click "Not me": <span id="noCount">0</span> 😼</div>
+
+      <div class="button-group" id="btnGroup">
+        <button id="yesBtn" class="btn btn-yes">Meeeee! 💕</button>
+        <button id="noBtn" class="btn btn-no">Not me 😼</button>
+      </div>
+    </section>
+
+    <!-- STAGE 1.5: HEART LOADER -->
+    <section id="heartLoader" class="loader-container">
+      <div class="heart-spinner">
+        <div class="heart-pulse">💖</div>
+        <div class="orbiting-cat">🐾</div>
+      </div>
+      <h2 class="loader-text">Analyzing Niharika's extreme cuteness level...</h2>
+      <p class="loader-subtext">Cuteness score: <span id="loaderPercent">0%</span> (Overwhelmingly High for Aug 10! 🔥)</p>
+    </section>
+
+    <!-- STAGE 2: INTERACTIVE BIRTHDAY CAKE & CANDLE BLOWING -->
+    <section id="cakeContainer" class="card glass-card">
+      <div class="card-badge">Make A Wish, Niharika! 🕯️✨</div>
+      <h2 class="cake-title">Happy Birthday Niharika! 🎈</h2>
+      <p class="cake-instruction">Click the candles or press the button to blow out the candles and make a wish for Aug 10th!</p>
+
+      <!-- 3D CSS Birthday Cake -->
+      <div class="cake-wrapper">
+        <div class="cake">
+          <div class="plate"></div>
+          <div class="layer layer-bottom"></div>
+          <div class="layer layer-middle"></div>
+          <div class="layer layer-top"></div>
+          <div class="icing"></div>
+          <div class="drips">
+            <div class="drip"></div>
+            <div class="drip"></div>
+            <div class="drip"></div>
+            <div class="drip"></div>
+            <div class="drip"></div>
+          </div>
+          <!-- Candles -->
+          <div class="candles-container">
+            <div class="candle" id="candle1" onclick="blowCandle(1)">
+              <div class="flame"></div>
+            </div>
+            <div class="candle" id="candle2" onclick="blowCandle(2)">
+              <div class="flame"></div>
+            </div>
+            <div class="candle" id="candle3" onclick="blowCandle(3)">
+              <div class="flame"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cake-controls">
+        <button id="blowCandlesBtn" class="btn btn-cake">Blow Candles & Make a Wish 🌬️🎂</button>
+      </div>
+
+      <div id="wishGrantedMsg" class="wish-granted-msg">
+        <span class="wish-cat">🎂</span>
+        <h3 id="wishTitle">WISH GRANTED FOR NIHARIKA! 🎉</h3>
+        <p>Your special birthday wish has been officially sealed with love! ✨</p>
+        <div style="display: flex; justify-content: center; width: 100%; max-width: 380px; margin: 15px auto 0;">
+          <button id="goToMemeBtn" class="btn btn-primary pulse-glow">Enter Niharika's Birthday Surprise Zone! ✨🎈</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: INTERACTIVE BIRTHDAY WISHES & SURPRISE ZONE -->
+    <section id="memeStudioContainer" class="card glass-card">
+      <div class="card-badge">Niharika's Birthday Wish & Surprise Zone ✨</div>
+      
+      <!-- INTERACTIVE BIRTHDAY WISH BALLOONS BOARD -->
+      <div class="wishes-section">
+        <h2 class="section-title">Pop-a-Wish Birthday Board 🎈✨</h2>
+        <p class="section-subtitle">Tap each balloon to pop it and reveal your special birthday wish, Niharika!</p>
+        
+        <div class="wishes-counter-badge">Wishes Opened: <span id="wishesOpenedCount">0</span> / 6 🎉</div>
+
+        <div class="wishes-grid">
+          <div class="wish-balloon-card" data-wish-id="1" onclick="popWishBalloon(this, 'Happy birthday darling! May your day be filled with endless love & joy! ✨🌸')">
+            <div class="balloon-inner">
+              <span class="balloon-emoji">🎈</span>
+              <span class="balloon-label">Tap to Pop!</span>
+            </div>
+            <div class="wish-revealed-text"></div>
+          </div>
+
+          <div class="wish-balloon-card" data-wish-id="2" onclick="popWishBalloon(this, 'Wishing you 365 days of warm hugs & zero stress! 🫂❤️')">
+            <div class="balloon-inner">
+              <span class="balloon-emoji">🎁</span>
+              <span class="balloon-label">Tap to Pop!</span>
+            </div>
+            <div class="wish-revealed-text"></div>
+          </div>
+
+          <div class="wish-balloon-card" data-wish-id="3" onclick="popWishBalloon(this, 'May all your biggest dreams come true, my birthday queen! 👑🎂')">
+            <div class="balloon-inner">
+              <span class="balloon-emoji">🎂</span>
+              <span class="balloon-label">Tap to Pop!</span>
+            </div>
+            <div class="wish-revealed-text"></div>
+          </div>
+
+          <div class="wish-balloon-card" data-wish-id="4" onclick="popWishBalloon(this, 'Thank you for being the cutiest, sweetest girlfriend ever! 💖🌸')">
+            <div class="balloon-inner">
+              <span class="balloon-emoji">🌸</span>
+              <span class="balloon-label">Tap to Pop!</span>
+            </div>
+            <div class="wish-revealed-text"></div>
+          </div>
+
+          <div class="wish-balloon-card" data-wish-id="5" onclick="popWishBalloon(this, 'May your year be as bright and beautiful as your smile! ✨😊')">
+            <div class="balloon-inner">
+              <span class="balloon-emoji">🌟</span>
+              <span class="balloon-label">Tap to Pop!</span>
+            </div>
+            <div class="wish-revealed-text"></div>
+          </div>
+
+          <div class="wish-balloon-card" data-wish-id="6" onclick="popWishBalloon(this, 'I love you to the moon and back, Niharika! Forever & always! 🌙❤️')">
+            <div class="balloon-inner">
+              <span class="balloon-emoji">💕</span>
+              <span class="balloon-label">Tap to Pop!</span>
+            </div>
+            <div class="wish-revealed-text"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RELATABLE MEME BOX -->
+      <div class="interaction-subbox" style="margin-top: 25px;">
+        <h3 class="subbox-title">Relatable Niharika Birthday Memes 🥰</h3>
+
+        <!-- Dynamic CSS Meme Box -->
+        <div class="css-meme-card" id="memeCardDisplay">
+          <div class="meme-text meme-top" id="memeTopText">WHEN NIHARIKA SAYS "DO WHATEVER YOU WANT"</div>
+          <div class="meme-cat-stage">
+            <div class="meme-cat-avatar" id="memeCatAvatar">
+              <img src="https://i.ibb.co/zHWC1c3h/Cute-cat-wallpapers.jpg" alt="Cute cat wallpapers" class="meme-cat-img" border="0">
+            </div>
+            <div class="meme-bg-decor" id="memeBgDecor">⚡</div>
+          </div>
+          <div class="meme-text meme-bottom" id="memeBottomText">Don't Do it. 🚨</div>
+        </div>
+
+        <div class="meme-controls-row">
+          <button id="randomMemeBtn" class="btn btn-meme">Next Relatable Meme 🎲</button>
+        </div>
+
+        <!-- Mood Switcher -->
+        <div class="mood-buttons-grid" style="margin-top: 15px;">
+          <button class="mood-btn active" data-mood="dramatic">🎭 Drama Queen</button>
+          <button class="mood-btn" data-mood="inLove">😻 In Love</button>
+          <button class="mood-btn" data-mood="hungry">🍕 Hungry Queen</button>
+          <button class="mood-btn" data-mood="stylish">👑 Queen Mode</button>
+          <button class="mood-btn" data-mood="party">🥳 Birthday Queen</button>
+        </div>
+      </div>
+
+      <!-- Secret Song Subbox Card -->
+      <div class="interaction-subbox secret-song-subbox" style="margin-top: 20px;">
+        <div class="song-box-header">
+          <span class="song-badge-emoji">🎁</span>
+          <h3 class="subbox-title" style="margin-bottom:0;">Vinay's Secret Birthday Song 🎵</h3>
+        </div>
+        <p class="subbox-desc" style="font-size:0.92rem; margin:10px 0 15px; color:#555; line-height:1.4;">
+          Vinay composed a special song for Niharika titled <strong>"Niharika Nuvve"</strong>! Enter the secret passcode to unlock and play it! 🔐
+        </p>
+        <button id="openSongModalBtn" class="btn btn-song-unlock pulse-glow">
+          🔓 Unlock & Listen to "Niharika Nuvve" 🎵
+        </button>
+      </div>
+
+
+
+      <button id="openLetterFromMemeBtn" class="btn btn-letter pulse-glow" style="margin-top:20px;">Open Niharika's Birthday Love Letter ✉️❤️</button>
+    </section>
+
+    <!-- STAGE 4: POLAROID MEMORY GALLERY & LOVE LETTER ENVELOPE MODAL -->
+    <div id="letterModal" class="modal-overlay">
+      <div class="modal-content glass-modal">
+        <button id="closeModalBtn" class="close-modal">&times;</button>
+        
+        <!-- Interactive Envelope -->
+        <div id="envelope" class="envelope-wrapper">
+          <div class="envelope">
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal" id="waxSeal">❤️</div>
+            <div class="envelope-text">Click Seal for Niharika 💌</div>
+          </div>
+        </div>
+
+        <!-- Letter View -->
+        <div id="letterBody" class="letter-body">
+          <div class="letter-header">
+            <span class="letter-icon">💖</span>
+            <h2>To My Dearest Niharika ❤️</h2>
+            <div class="letter-date" id="letterDate">August 10, 2026</div>
+          </div>
+
+          <div class="letter-text" id="typewriterText">
+            <!-- Will be typed out by JS -->
+          </div>
+
+          <!-- Our Precious Photo Memories Wall -->
+          <div class="polaroid-section">
+            <h3>Our Precious Photo Memories Wall 📸</h3>
+            <div class="polaroid-grid">
+              <div class="polaroid-card custom-photo-card">
+                <div class="photo-frame-box">
+                  <div class="photo-placeholder-icon">📸</div>
+                  <img src="https://i.ibb.co/k6rKtpzB/IMG-1344.jpg" alt="Photo 1" class="user-photo-img" referrerpolicy="no-referrer">
+                </div>
+                <div class="polaroid-caption">Our Special Moment Together ❤️</div>
+              </div>
+              <div class="polaroid-card custom-photo-card">
+                <div class="photo-frame-box">
+                  <div class="photo-placeholder-icon">✨</div>
+                  <img src="https://i.ibb.co/v6PgJN8d/Snapchat-1925241242.jpg" alt="Photo 2" class="user-photo-img" referrerpolicy="no-referrer">
+                </div>
+                <div class="polaroid-caption">Unforgettable Smile & Joy ✨</div>
+              </div>
+              <div class="polaroid-card custom-photo-card">
+                <div class="photo-frame-box">
+                  <div class="photo-placeholder-icon">🌸</div>
+                  <img src="https://i.ibb.co/FLR69RLy/IMG-1342.jpg" alt="Photo 3" class="user-photo-img" referrerpolicy="no-referrer">
+                </div>
+                <div class="polaroid-caption">Making Beautiful Memories 🌸</div>
+              </div>
+              <div class="polaroid-card custom-photo-card">
+                <div class="photo-frame-box">
+                  <div class="photo-placeholder-icon">👑</div>
+                  <img src="https://i.ibb.co/jk9HsMQw/IMG-20260314-WA0021.jpg" alt="Photo 4" class="user-photo-img" referrerpolicy="no-referrer">
+                </div>
+                <div class="polaroid-caption">Happy Birthday Darling! 👑🎂</div>
+              </div>
+              <div class="polaroid-card custom-photo-card">
+                <div class="photo-frame-box">
+                  <div class="photo-placeholder-icon">💖</div>
+                  <img src="https://i.ibb.co/s9dVnTGX/IMG-1324.jpg" alt="Photo 5" class="user-photo-img" referrerpolicy="no-referrer" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='https://i.ibb.co.com/s9dVnTGX/IMG-1324.jpg';}">
+                </div>
+                <div class="polaroid-caption">Precious Moments 💕</div>
+              </div>
+              <div class="polaroid-card custom-photo-card">
+                <div class="photo-frame-box">
+                  <div class="photo-placeholder-icon">🥰</div>
+                  <img src="https://i.ibb.co/HL6TzS3m/C1043558-E302-4-E3-F-BBD6-0391266003-BD.jpg" alt="Photo 6" class="user-photo-img" referrerpolicy="no-referrer" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='https://i.ibb.co.com/HL6TzS3m/C1043558-E302-4-E3-F-BBD6-0391266003-BD.jpg';}">
+                </div>
+                <div class="polaroid-caption">Forever & Always 💖</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="letter-footer">
+            <p>Forever Yours,</p>
+            <p class="signature">Vinay 💕</p>
+            <button id="replayBtn" class="btn btn-secondary">Replay Experience 🔁</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- STAGE 5: SECRET BIRTHDAY SONG PASSWORD VAULT & MUSIC PLAYER MODAL -->
+    <div id="songModal" class="modal-overlay">
+      <div class="modal-content glass-modal song-modal-content">
+        <button id="closeSongModalBtn" class="close-modal">&times;</button>
+        
+        <!-- LOCKED STATE: PASSWORD PROTECTION VAULT -->
+        <div id="songLockedState" class="song-vault-locked">
+          <div class="vault-icon-container">
+            <span class="vault-lock-emoji">🔐</span>
+            <span class="vault-music-note">🎶</span>
+          </div>
+          <h2 class="vault-title">Top Secret Birthday Vault 🐾</h2>
+          <p class="vault-subtitle">Vinay composed a special song for Niharika titled <strong>"Niharika Nuvve"</strong>! Enter the passcode to play!</p>
+          
+          <div class="passcode-form">
+            <div class="input-wrapper">
+              <input type="password" id="songPasscodeInput" placeholder="Enter passcode..." autocomplete="off">
+              <button id="submitPasscodeBtn" class="btn btn-unlock-pass">Unlock 🔑</button>
+            </div>
+            <div id="passcodeError" class="passcode-error-msg"></div>
+          </div>
+        </div>
+
+        <!-- UNLOCKED STATE: INTERACTIVE VINYL MUSIC PLAYER -->
+        <div id="songUnlockedState" class="song-vault-unlocked" style="display: none;">
+          <div class="unlocked-header">
+            <span class="music-badge">💖 SPECIAL BIRTHDAY TRACK</span>
+            <h2 class="song-title-text">"Niharika Nuvve" 🎶</h2>
+            <p class="song-artist">Composed & Created with Love by Vinay for Niharika</p>
+          </div>
+
+          <!-- Interactive Vinyl Record Display -->
+          <div class="vinyl-container">
+            <div class="vinyl-disk" id="vinylDisk">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label">
+                <span class="vinyl-emoji">😻</span>
+                <span class="vinyl-text">Niharika Nuvve</span>
+              </div>
+            </div>
+            
+            <!-- Animated Equalizer Bars -->
+            <div class="equalizer-container" id="equalizerVisualizer">
+              <div class="eq-bar bar-1"></div>
+              <div class="eq-bar bar-2"></div>
+              <div class="eq-bar bar-3"></div>
+              <div class="eq-bar bar-4"></div>
+              <div class="eq-bar bar-5"></div>
+              <div class="eq-bar bar-6"></div>
+              <div class="eq-bar bar-7"></div>
+            </div>
+          </div>
+
+          <!-- Audio Player & Controls -->
+          <div class="custom-audio-player">
+            <audio id="specialSongAudio" preload="metadata">
+              <source src="https://www.image2url.com/r2/default/files/1785838386646-052a80cb-21a3-46c6-a688-eca9d2bcb6e5.mp3" type="audio/mpeg">
+              Your browser does not support HTML5 audio playback.
+            </audio>
+
+            <!-- Progress Bar Slider -->
+            <div class="player-progress-row">
+              <span id="currentTime">0:00</span>
+              <input type="range" id="songProgressBar" value="0" min="0" max="100" class="progress-slider" aria-label="Song progress">
+              <span id="totalDuration">0:00</span>
+            </div>
+
+            <!-- Playback Controls -->
+            <div class="player-controls-row">
+              <button id="songRewindBtn" class="control-btn" aria-label="Rewind 10s">↺ 10s</button>
+              <button id="songPlayPauseBtn" class="btn-play-pause pulse-glow" aria-label="Play or Pause Song">
+                <span id="playPauseIcon">▶</span>
+              </button>
+              <button id="songForwardBtn" class="control-btn" aria-label="Forward 10s">10s ↻</button>
+            </div>
+
+            <!-- Volume Slider & Direct Song Link -->
+            <div class="player-subcontrols">
+              <div class="volume-box">
+                <button id="songMuteBtn" class="mute-btn" aria-label="Mute or Unmute">🔊</button>
+                <input type="range" id="songVolumeSlider" min="0" max="1" step="0.05" value="1" class="volume-slider" aria-label="Volume slider">
+              </div>
+
+              <a href="https://www.image2url.com/r2/default/files/1785838386646-052a80cb-21a3-46c6-a688-eca9d2bcb6e5.mp3" target="_blank" rel="noopener noreferrer" class="jumpshare-direct-link">
+                Direct Song Link 🎵
+              </a>
+            </div>
+          </div>
+
+          <!-- Love Message & Dedication Signature -->
+          <div class="song-message-card">
+            <div class="card-quote">"Niharika Nuvve... You are my favorite melody and my whole world! Happy Birthday!" 💕</div>
+            <div class="love-signature">— Vinay 🐾</div>
+          </div>
+        </div>
+
+      </div>
+
+
+  </main>
+
+  <!-- JS Modules -->
+  <script src="js/sound.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
